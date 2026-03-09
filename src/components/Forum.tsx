@@ -1,14 +1,21 @@
-import { useState, FormEvent } from 'react';
+import { useState, useEffect, FormEvent } from 'react';
 import { Post } from '../types';
 import { GoogleGenAI } from "@google/genai";
 
 export default function Forum({ onBack }: { onBack: () => void }) {
-  const [posts, setPosts] = useState<Post[]>([]);
+  const [posts, setPosts] = useState<Post[]>(() => {
+    const saved = localStorage.getItem('forumPosts');
+    return saved ? JSON.parse(saved) : [];
+  });
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [category, setCategory] = useState('健康管理');
   const [filterCategory, setFilterCategory] = useState('全部');
   const [aiLoading, setAiLoading] = useState(false);
+
+  useEffect(() => {
+    localStorage.setItem('forumPosts', JSON.stringify(posts));
+  }, [posts]);
 
   const categories = ['全部', '健康管理', '日常锻炼', '营养饮食', '其他'];
 
