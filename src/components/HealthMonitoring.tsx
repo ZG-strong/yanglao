@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { HealthData, User, Role } from '../types';
+import { HealthData } from '../types';
 
-export default function HealthMonitoring({ onBack, user }: { onBack: () => void, user: User }) {
+export default function HealthMonitoring({ onBack }: { onBack: () => void }) {
   const [data, setData] = useState<HealthData[]>([]);
   const [heartRate, setHeartRate] = useState('');
   const [systolic, setSystolic] = useState('');
@@ -33,23 +33,20 @@ export default function HealthMonitoring({ onBack, user }: { onBack: () => void,
   };
 
   return (
-    <div className="p-8 bg-white rounded-2xl shadow-sm border border-zinc-200 flex flex-col gap-6">
+    <div className="p-8 glass-card rounded-2xl flex flex-col gap-6">
       <div className="flex justify-between items-center">
-        <div>
-          <h2 className="text-3xl font-bold">健康监测</h2>
-          <p className="text-zinc-500">当前用户: {user.username} ({user.role === Role.ADMIN ? '管理员' : '普通用户'})</p>
-        </div>
-        <button onClick={onBack} className="text-zinc-500">← 返回首页</button>
+        <h2 className="text-3xl font-bold text-zinc-900">健康监测</h2>
+        <button onClick={onBack} className="text-zinc-700 hover:text-zinc-900 font-bold">← 返回首页</button>
       </div>
       
       {data.length > 0 && (
         <div className="space-y-6">
-          <div className="p-6 bg-emerald-50 border border-emerald-200 rounded-xl">
+          <div className="p-6 glass-card rounded-2xl">
             <h3 className="font-bold text-xl text-emerald-900 mb-2">健康总结</h3>
             <p className="text-emerald-800">{getSummary()}</p>
           </div>
           
-          <div className="h-64 w-full">
+          <div className="h-64 w-full glass-card p-4 rounded-2xl">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={[...data].reverse()}>
                 <CartesianGrid strokeDasharray="3 3" />
@@ -66,17 +63,17 @@ export default function HealthMonitoring({ onBack, user }: { onBack: () => void,
         </div>
       )}
 
-      <div className="p-4 border border-zinc-200 rounded-xl space-y-4">
-        <input type="number" placeholder="心率 (bpm)" value={heartRate} onChange={(e) => setHeartRate(e.target.value)} className="w-full p-2 border border-zinc-200 rounded-lg" />
-        <input type="number" placeholder="收缩压 (mmHg)" value={systolic} onChange={(e) => setSystolic(e.target.value)} className="w-full p-2 border border-zinc-200 rounded-lg" />
-        <input type="number" placeholder="舒张压 (mmHg)" value={diastolic} onChange={(e) => setDiastolic(e.target.value)} className="w-full p-2 border border-zinc-200 rounded-lg" />
-        <button onClick={handleSave} className="w-full px-4 py-2 bg-zinc-900 text-white rounded-lg">记录数据</button>
+      <div className="p-6 glass-card rounded-2xl space-y-4">
+        <input type="number" placeholder="心率 (bpm)" value={heartRate} onChange={(e) => setHeartRate(e.target.value)} className="w-full p-3 bg-white/50 border border-white/50 rounded-lg" />
+        <input type="number" placeholder="收缩压 (mmHg)" value={systolic} onChange={(e) => setSystolic(e.target.value)} className="w-full p-3 bg-white/50 border border-white/50 rounded-lg" />
+        <input type="number" placeholder="舒张压 (mmHg)" value={diastolic} onChange={(e) => setDiastolic(e.target.value)} className="w-full p-3 bg-white/50 border border-white/50 rounded-lg" />
+        <button onClick={handleSave} className="w-full px-4 py-3 bg-zinc-900 text-white rounded-lg font-bold hover:bg-zinc-800 transition">记录数据</button>
       </div>
       <div className="space-y-4">
         {data.map(item => (
-          <div key={item.id} className="p-4 border border-zinc-200 rounded-xl">
-            <p>时间: {item.date}</p>
-            <p>心率: {item.heartRate} bpm | 血压: {item.systolicBP}/{item.diastolicBP} mmHg</p>
+          <div key={item.id} className="p-4 glass-card rounded-2xl">
+            <p className="text-zinc-800">时间: {item.date}</p>
+            <p className="text-zinc-800">心率: {item.heartRate} bpm | 血压: {item.systolicBP}/{item.diastolicBP} mmHg</p>
           </div>
         ))}
       </div>

@@ -50,7 +50,7 @@ export default function App() {
 
   if (view === 'forum') {
     return (
-      <div className="min-h-screen p-6 bg-zinc-50">
+      <div className="min-h-screen p-6" style={{ backgroundImage: "url('/background-sub.png')", backgroundSize: 'cover', backgroundAttachment: 'fixed' }}>
         <div className="max-w-7xl mx-auto">
           <Forum onBack={() => setView('home')} />
         </div>
@@ -60,13 +60,15 @@ export default function App() {
 
   if (view === 'recipes-list') {
     return (
-      <RecipesPage onBack={() => { setView('home'); setInitialCategory(undefined); }} initialCategory={initialCategory} />
+      <div className="min-h-screen" style={{ backgroundImage: "url('/background-sub.png')", backgroundSize: 'cover', backgroundAttachment: 'fixed' }}>
+        <RecipesPage onBack={() => { setView('home'); setInitialCategory(undefined); }} initialCategory={initialCategory} />
+      </div>
     );
   }
 
   if (view === 'health-forum') {
     return (
-      <div className="min-h-screen p-6 bg-zinc-50">
+      <div className="min-h-screen p-6" style={{ backgroundImage: "url('/background-sub.png')", backgroundSize: 'cover', backgroundAttachment: 'fixed' }}>
         <div className="max-w-7xl mx-auto">
           <HealthForum onBack={() => setView('home')} />
         </div>
@@ -76,7 +78,7 @@ export default function App() {
 
   if (view === 'health-monitoring') {
     return (
-      <div className="min-h-screen p-6 bg-zinc-50">
+      <div className="min-h-screen p-6" style={{ backgroundImage: "url('/background-sub.png')", backgroundSize: 'cover', backgroundAttachment: 'fixed' }}>
         <div className="max-w-7xl mx-auto">
           <HealthMonitoring onBack={() => setView('home')} />
         </div>
@@ -86,8 +88,8 @@ export default function App() {
 
   if (view === 'recipe' && selectedRecipe) {
     return (
-      <div className="min-h-screen p-6 bg-zinc-50">
-        <div className="max-w-3xl mx-auto bg-white p-8 rounded-2xl shadow-sm border border-zinc-200">
+      <div className="min-h-screen p-6" style={{ backgroundImage: "url('/background-sub.png')", backgroundSize: 'cover', backgroundAttachment: 'fixed' }}>
+        <div className="max-w-3xl mx-auto glass-card p-8 rounded-2xl">
           <button onClick={() => setView('home')} className="mb-4 text-zinc-500">← 返回</button>
           <h1 className="text-4xl font-bold mb-6">{selectedRecipe.recipeName}</h1>
           <h2 className="text-2xl mb-2">食材</h2>
@@ -104,21 +106,21 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen p-4 md:p-6 bg-zinc-50">
+    <div className="min-h-screen p-4 md:p-6" style={{ backgroundImage: "url('/background.png')", backgroundSize: 'cover', backgroundAttachment: 'fixed' }}>
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Header */}
-        <header className="md:col-span-3 p-8 bg-white rounded-2xl shadow-sm border border-zinc-200">
+        <header className="md:col-span-3 p-8 glass-card rounded-2xl">
           <h1 className="text-4xl font-bold text-zinc-900">颐养之家</h1>
         </header>
 
         {/* Left: Health Recipe Recommendation */}
-        <section className="p-6 md:p-8 bg-white rounded-2xl shadow-sm border border-zinc-200 flex flex-col gap-6">
+        <section className="p-6 md:p-8 glass-card rounded-2xl flex flex-col gap-6">
           <h2 className="text-2xl md:text-3xl font-bold text-zinc-900">健康食谱推荐</h2>
           <div className="space-y-4 flex-grow">
             {recipes.slice(0, 3).map((recipe, index) => (
               <div 
                 key={index} 
-                className="p-4 border border-zinc-200 rounded-xl cursor-pointer hover:bg-zinc-100 transition"
+                className="p-4 bg-white/50 border border-white/50 rounded-xl cursor-pointer hover:bg-white/80 transition"
                 onClick={() => {
                   setSelectedRecipe(recipe);
                   setView('recipe');
@@ -152,7 +154,7 @@ export default function App() {
         {/* Right: Forums and Health Check-in */}
         <div className="md:col-span-2 flex flex-col gap-6">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            <section className="p-6 md:p-8 bg-white rounded-2xl shadow-sm border border-zinc-200 flex flex-col justify-between gap-4">
+            <section className="p-6 md:p-8 glass-card rounded-2xl flex flex-col justify-between gap-4">
               <h2 className="text-2xl md:text-3xl font-bold text-zinc-900">学习论坛</h2>
               <button 
                 onClick={() => setView('forum')}
@@ -162,7 +164,7 @@ export default function App() {
               </button>
             </section>
 
-            <section className="p-6 md:p-8 bg-white rounded-2xl shadow-sm border border-zinc-200 flex flex-col justify-between gap-4">
+            <section className="p-6 md:p-8 glass-card rounded-2xl flex flex-col justify-between gap-4">
               <h2 className="text-2xl md:text-3xl font-bold text-zinc-900">健康论坛</h2>
               <button 
                 onClick={() => setView('health-forum')}
@@ -172,7 +174,7 @@ export default function App() {
               </button>
             </section>
 
-            <section className="p-6 md:p-8 bg-white rounded-2xl shadow-sm border border-zinc-200 flex flex-col justify-between gap-4">
+            <section className="p-6 md:p-8 glass-card rounded-2xl flex flex-col justify-between gap-4">
               <h2 className="text-2xl md:text-3xl font-bold text-zinc-900">健康监测</h2>
               <button 
                 onClick={() => setView('health-monitoring')}
@@ -183,11 +185,11 @@ export default function App() {
             </section>
           </div>
 
-          <section className="p-6 md:p-8 bg-white rounded-2xl shadow-sm border border-zinc-200 flex flex-col gap-4">
+          <section className="p-6 md:p-8 glass-card rounded-2xl flex flex-col gap-4">
             <h2 className="text-2xl md:text-3xl font-bold text-zinc-900">老年健康打卡</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-3 border border-zinc-200 rounded-lg text-zinc-700">北京时间: {new Date().toLocaleDateString()}</div>
-              <div className="p-3 border border-zinc-200 rounded-lg text-zinc-700">农历: 二月初七</div>
+              <div className="p-3 bg-white/50 border border-white/50 rounded-lg text-zinc-700">北京时间: {new Date().toLocaleDateString()}</div>
+              <div className="p-3 bg-white/50 border border-white/50 rounded-lg text-zinc-700">农历: 二月初七</div>
             </div>
             <div className="flex justify-between items-center mt-2">
               <button 

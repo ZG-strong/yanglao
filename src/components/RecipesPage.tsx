@@ -46,17 +46,17 @@ export default function RecipesPage({ onBack, initialCategory }: { onBack: () =>
 
   if (selectedRecipe) {
     return (
-      <div className="min-h-screen p-6 bg-zinc-50">
-        <div className="max-w-3xl mx-auto bg-white p-8 rounded-2xl shadow-sm border border-zinc-200">
-          <button onClick={() => setSelectedRecipe(null)} className="mb-6 text-zinc-500">← 返回食谱列表</button>
+      <div className="min-h-screen p-6">
+        <div className="max-w-3xl mx-auto glass-card p-8 rounded-2xl">
+          <button onClick={() => setSelectedRecipe(null)} className="mb-6 text-zinc-700 font-bold">← 返回食谱列表</button>
           {selectedRecipe.image && <img src={selectedRecipe.image} alt={selectedRecipe.recipeName} className="w-full h-64 object-cover rounded-2xl mb-6" referrerPolicy="no-referrer" />}
           <h1 className="text-4xl font-bold mb-6">{selectedRecipe.recipeName}</h1>
           <h2 className="text-2xl font-bold mb-3">食材</h2>
-          <ul className="list-disc list-inside mb-6 text-zinc-700">
+          <ul className="list-disc list-inside mb-6 text-zinc-800">
             {selectedRecipe.ingredients.map((i, idx) => <li key={idx}>{i}</li>)}
           </ul>
           <h2 className="text-2xl font-bold mb-3">步骤</h2>
-          <ol className="list-decimal list-inside text-zinc-700">
+          <ol className="list-decimal list-inside text-zinc-800">
             {selectedRecipe.steps.map((s, idx) => <li key={idx} className="mb-2">{s}</li>)}
           </ol>
         </div>
@@ -65,24 +65,24 @@ export default function RecipesPage({ onBack, initialCategory }: { onBack: () =>
   }
 
   return (
-    <div className="min-h-screen p-6 bg-zinc-50">
+    <div className="min-h-screen p-6">
       <div className="max-w-7xl mx-auto">
-        <button onClick={onBack} className="mb-6 text-zinc-500">← 返回首页</button>
-        <h1 className="text-4xl font-bold mb-8">食谱大全</h1>
+        <button onClick={onBack} className="mb-6 text-zinc-700 font-bold">← 返回首页</button>
+        <h1 className="text-4xl font-bold mb-8 text-zinc-900">食谱大全</h1>
         
-        <div className="mb-8 p-6 bg-white rounded-2xl shadow-sm border border-zinc-200">
-          <h2 className="text-xl mb-4">添加新食谱 (输入网址)</h2>
+        <div className="mb-8 p-6 glass-card rounded-2xl">
+          <h2 className="text-xl mb-4 font-bold text-zinc-900">添加新食谱 (输入网址)</h2>
           <div className="flex gap-4">
             <input 
               type="text" 
               value={url} 
               onChange={(e) => setUrl(e.target.value)}
-              className="flex-grow p-3 border border-zinc-200 rounded-xl"
+              className="flex-grow p-3 bg-white/50 border border-white/50 rounded-xl"
               placeholder="输入食谱网址..."
             />
             <button 
               onClick={handleScrape}
-              className="px-6 bg-zinc-900 text-white rounded-xl font-bold"
+              className="px-6 bg-zinc-900 text-white rounded-xl font-bold hover:bg-zinc-800 transition"
             >
               {loading ? '抓取中...' : '抓取'}
             </button>
@@ -91,13 +91,13 @@ export default function RecipesPage({ onBack, initialCategory }: { onBack: () =>
 
         {categories.filter(c => !activeCategory || c === activeCategory).map(category => (
           <section key={category} className="mb-10">
-            <h2 className="text-2xl font-bold mb-4">{category}</h2>
-            <div className="grid grid-cols-3 gap-6">
+            <h2 className="text-2xl font-bold mb-4 text-zinc-900">{category}</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {recipes.filter(r => r.category === category).map((recipe, index) => (
-                <div key={index} onClick={() => setSelectedRecipe(recipe)} className="p-6 bg-white rounded-2xl shadow-sm border border-zinc-200 cursor-pointer hover:shadow-md transition">
+                <div key={index} onClick={() => setSelectedRecipe(recipe)} className="p-6 glass-card rounded-2xl cursor-pointer hover:bg-white/80 transition">
                   {recipe.image && <img src={recipe.image} alt={recipe.recipeName} className="w-full h-40 object-cover rounded-xl mb-4" referrerPolicy="no-referrer" />}
-                  <h3 className="text-xl font-bold mb-2">{recipe.recipeName}</h3>
-                  <p className="text-sm text-zinc-600">食材: {recipe.ingredients.slice(0, 2).join(', ')}...</p>
+                  <h3 className="text-xl font-bold mb-2 text-zinc-900">{recipe.recipeName}</h3>
+                  <p className="text-sm text-zinc-700">食材: {recipe.ingredients.slice(0, 2).join(', ')}...</p>
                 </div>
               ))}
             </div>

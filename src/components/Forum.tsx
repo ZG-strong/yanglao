@@ -83,23 +83,23 @@ export default function Forum({ onBack }: { onBack: () => void }) {
   };
 
   return (
-    <div className="p-8 bg-zinc-50 rounded-2xl shadow-sm border border-zinc-200 flex flex-col gap-6">
+    <div className="p-8 glass-card rounded-2xl flex flex-col gap-6">
       <div className="flex justify-between items-center">
         <h2 className="text-3xl font-bold text-zinc-900">老年学习论坛</h2>
-        <button onClick={onBack} className="text-zinc-500 hover:text-zinc-700">← 返回首页</button>
+        <button onClick={onBack} className="text-zinc-700 hover:text-zinc-900 font-bold">← 返回首页</button>
       </div>
-      <form onSubmit={handleSubmit} className="p-6 bg-white border border-zinc-200 rounded-2xl space-y-4 shadow-sm">
+      <form onSubmit={handleSubmit} className="p-6 glass-card rounded-2xl space-y-4">
         <input
           type="text"
           placeholder="标题"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          className="w-full p-3 border border-zinc-200 rounded-lg"
+          className="w-full p-3 bg-white/50 border border-white/50 rounded-lg"
         />
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="w-full p-3 border border-zinc-200 rounded-lg"
+          className="w-full p-3 bg-white/50 border border-white/50 rounded-lg"
         >
           <option>健康管理</option>
           <option>日常锻炼</option>
@@ -110,7 +110,7 @@ export default function Forum({ onBack }: { onBack: () => void }) {
           placeholder="分享您的经验..."
           value={content}
           onChange={(e) => setContent(e.target.value)}
-          className="w-full p-3 border border-zinc-200 rounded-lg"
+          className="w-full p-3 bg-white/50 border border-white/50 rounded-lg"
           rows={4}
         />
         <div className="flex gap-2">
@@ -134,7 +134,7 @@ export default function Forum({ onBack }: { onBack: () => void }) {
             className={`px-4 py-2 rounded-full text-sm font-medium transition ${
               filterCategory === cat 
                 ? 'bg-zinc-900 text-white' 
-                : 'bg-white text-zinc-600 border border-zinc-200 hover:bg-zinc-100'
+                : 'bg-white/50 text-zinc-800 border border-white/50 hover:bg-white/80'
             }`}
           >
             {cat}
@@ -155,30 +155,30 @@ function PostItem({ post, onAddComment, onLike }: { post: Post, onAddComment: (p
   const [comment, setComment] = useState('');
 
   return (
-    <div className="bg-white p-6 rounded-2xl shadow-md border border-zinc-100 space-y-4">
+    <div className="glass-card p-6 rounded-2xl space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-zinc-200 flex items-center justify-center font-bold text-zinc-600">
+          <div className="w-10 h-10 rounded-full bg-white/50 flex items-center justify-center font-bold text-zinc-700">
             {post.title.charAt(0)}
           </div>
           <div>
             <h3 className="font-bold text-xl text-zinc-900">{post.title}</h3>
-            <span className="text-xs bg-zinc-100 text-zinc-600 px-2 py-0.5 rounded-full">{post.category}</span>
+            <span className="text-xs bg-white/50 text-zinc-700 px-2 py-0.5 rounded-full">{post.category}</span>
           </div>
         </div>
-        <button onClick={() => onLike(post.id)} className="text-zinc-500 hover:text-red-500 transition">
+        <button onClick={() => onLike(post.id)} className="text-zinc-700 hover:text-red-600 transition">
           ❤️ {post.likes}
         </button>
       </div>
-      <p className="text-zinc-700 text-lg">{post.content}</p>
-      <p className="text-xs text-zinc-400">{post.createdAt}</p>
+      <p className="text-zinc-800 text-lg">{post.content}</p>
+      <p className="text-xs text-zinc-500">{post.createdAt}</p>
       
-      <div className="border-t pt-4 space-y-3">
+      <div className="border-t border-white/50 pt-4 space-y-3">
         <h4 className="font-bold text-zinc-900">评论 ({post.comments.length})</h4>
         {post.comments.map(c => (
           <div key={c.id} className="flex gap-2 items-start">
-            <div className="w-6 h-6 rounded-full bg-zinc-100 flex items-center justify-center text-xs text-zinc-500">?</div>
-            <p className="text-sm bg-zinc-50 p-2 rounded-lg flex-grow">{c.content}</p>
+            <div className="w-6 h-6 rounded-full bg-white/50 flex items-center justify-center text-xs text-zinc-600">?</div>
+            <p className="text-sm bg-white/50 p-2 rounded-lg flex-grow">{c.content}</p>
           </div>
         ))}
         <div className="flex gap-2 pt-2">
@@ -187,7 +187,7 @@ function PostItem({ post, onAddComment, onLike }: { post: Post, onAddComment: (p
             placeholder="写下评论..."
             value={comment}
             onChange={(e) => setComment(e.target.value)}
-            className="flex-grow p-2 border border-zinc-200 rounded-lg text-sm"
+            className="flex-grow p-2 bg-white/50 border border-white/50 rounded-lg text-sm"
           />
           <button
             onClick={() => {

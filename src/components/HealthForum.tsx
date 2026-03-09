@@ -13,7 +13,7 @@ export default function HealthForum({ onBack }: { onBack: () => void }) {
       const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY! });
       const response = await ai.models.generateContent({
         model: "gemini-3-flash-preview",
-        contents: `你是一位专业的健康顾问，请针对以下老年人的健康问题给出亲切、科学、易懂的建议：${question}`,
+        contents: `你是一位专业的健康顾问，请针对以下老年人的健康问题给出亲切、科学、易懂的建议。并在建议最后，根据用户的问题，提出 2-3 个具体的后续追问，以便更好地了解情况。问题：${question}`,
       });
       if (response.text) {
         setAdvice(response.text);
@@ -33,20 +33,20 @@ export default function HealthForum({ onBack }: { onBack: () => void }) {
   ];
 
   return (
-    <div className="p-8 bg-white rounded-2xl shadow-sm border border-zinc-200 flex flex-col gap-6">
+    <div className="p-8 glass-card rounded-2xl flex flex-col gap-6">
       <div className="flex justify-between items-center">
-        <h2 className="text-3xl font-bold">健康生活建议</h2>
-        <button onClick={onBack} className="text-zinc-500">← 返回首页</button>
+        <h2 className="text-3xl font-bold text-zinc-900">健康生活建议</h2>
+        <button onClick={onBack} className="text-zinc-700 hover:text-zinc-900 font-bold">← 返回首页</button>
       </div>
 
-      <div className="p-6 bg-zinc-50 border border-zinc-200 rounded-xl space-y-4">
-        <h3 className="font-bold text-xl">AI 健康咨询</h3>
+      <div className="p-6 glass-card rounded-2xl space-y-4">
+        <h3 className="font-bold text-xl text-zinc-900">AI 健康咨询</h3>
         <input 
           type="text" 
           placeholder="有什么健康问题想问问 AI 吗？" 
           value={question} 
           onChange={(e) => setQuestion(e.target.value)}
-          className="w-full p-3 border border-zinc-200 rounded-lg"
+          className="w-full p-3 bg-white/50 border border-white/50 rounded-lg"
         />
         <button 
           onClick={handleGetAdvice}
@@ -56,7 +56,7 @@ export default function HealthForum({ onBack }: { onBack: () => void }) {
           {loading ? 'AI 正在构思...' : '获取 AI 建议'}
         </button>
         {advice && (
-          <div className="p-4 bg-white border border-emerald-200 rounded-lg text-zinc-800">
+          <div className="p-4 glass-card rounded-lg text-zinc-800">
             <p className="font-bold mb-2">AI 建议：</p>
             {advice}
           </div>
@@ -65,9 +65,9 @@ export default function HealthForum({ onBack }: { onBack: () => void }) {
 
       <div className="space-y-6">
         {ADVICE_TOPICS.map((topic, index) => (
-          <div key={index} className="p-6 border border-zinc-200 rounded-xl">
+          <div key={index} className="p-6 glass-card rounded-2xl">
             <h3 className="font-bold text-2xl mb-2 text-zinc-900">{topic.title}</h3>
-            <p className="text-zinc-700 text-lg leading-relaxed">{topic.content}</p>
+            <p className="text-zinc-800 text-lg leading-relaxed">{topic.content}</p>
           </div>
         ))}
       </div>

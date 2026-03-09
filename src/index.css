@@ -7,12 +7,14 @@
 @layer base {
   body {
     @apply text-zinc-900 font-sans text-xl min-h-screen;
-    background-image: url('/background.png');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
   }
   h1, h2, h3 {
     @apply font-bold text-3xl;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/40 backdrop-blur-lg border border-white/40 shadow-lg;
   }
 }
