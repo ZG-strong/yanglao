@@ -33,43 +33,45 @@ export default function HealthForum({ onBack }: { onBack: () => void }) {
   ];
 
   return (
-    <div className="p-8 glass-card rounded-2xl flex flex-col gap-6">
-      <div className="flex justify-between items-center">
-        <h2 className="text-3xl font-bold text-zinc-900">健康生活建议</h2>
-        <button onClick={onBack} className="text-zinc-700 hover:text-zinc-900 font-bold">← 返回首页</button>
-      </div>
+    <div className="min-h-screen p-10 bg-gradient-to-br from-sky-100 via-amber-50 to-rose-100">
+      <div className="max-w-7xl mx-auto bg-white/80 backdrop-blur-lg p-16 rounded-[3rem] flex flex-col gap-12 shadow-2xl">
+        <div className="flex justify-between items-center">
+          <h2 className="text-7xl font-extrabold text-zinc-950">健康生活建议 🩺</h2>
+          <button onClick={onBack} className="text-4xl text-zinc-900 hover:text-zinc-950 font-extrabold bg-zinc-200 px-12 py-8 rounded-[2rem]">← 返回首页</button>
+        </div>
 
-      <div className="p-6 glass-card rounded-2xl space-y-4">
-        <h3 className="font-bold text-xl text-zinc-900">AI 健康咨询</h3>
-        <input 
-          type="text" 
-          placeholder="有什么健康问题想问问 AI 吗？" 
-          value={question} 
-          onChange={(e) => setQuestion(e.target.value)}
-          className="w-full p-3 bg-white/50 border border-white/50 rounded-lg"
-        />
-        <button 
-          onClick={handleGetAdvice}
-          className="px-6 py-3 bg-emerald-600 text-white rounded-lg font-bold hover:bg-emerald-700 transition"
-          disabled={loading}
-        >
-          {loading ? 'AI 正在构思...' : '获取 AI 建议'}
-        </button>
-        {advice && (
-          <div className="p-4 glass-card rounded-lg text-zinc-800">
-            <p className="font-bold mb-2">AI 建议：</p>
-            {advice}
-          </div>
-        )}
-      </div>
+        <div className="p-12 bg-white/90 rounded-[3rem] space-y-8 shadow-inner">
+          <h3 className="font-extrabold text-5xl text-zinc-950">AI 健康咨询 🤖</h3>
+          <input 
+            type="text" 
+            placeholder="有什么健康问题想问问 AI 吗？" 
+            value={question} 
+            onChange={(e) => setQuestion(e.target.value)}
+            className="w-full p-8 bg-white/50 border-4 border-zinc-200 rounded-2xl text-4xl"
+          />
+          <button 
+            onClick={handleGetAdvice}
+            className="px-12 py-8 bg-emerald-600 text-white rounded-[2rem] text-4xl font-extrabold hover:bg-emerald-700 transition"
+            disabled={loading}
+          >
+            {loading ? 'AI 正在构思...' : '获取 AI 建议'}
+          </button>
+          {advice && (
+            <div className="p-10 bg-emerald-50 rounded-[2rem] text-3xl text-emerald-950 font-bold">
+              <p className="font-extrabold mb-4">AI 建议：</p>
+              {advice}
+            </div>
+          )}
+        </div>
 
-      <div className="space-y-6">
-        {ADVICE_TOPICS.map((topic, index) => (
-          <div key={index} className="p-6 glass-card rounded-2xl">
-            <h3 className="font-bold text-2xl mb-2 text-zinc-900">{topic.title}</h3>
-            <p className="text-zinc-800 text-lg leading-relaxed">{topic.content}</p>
-          </div>
-        ))}
+        <div className="space-y-10">
+          {ADVICE_TOPICS.map((topic, index) => (
+            <div key={index} className="p-12 bg-white/80 rounded-[2rem] shadow-inner">
+              <h3 className="font-extrabold text-5xl mb-6 text-zinc-950">{topic.title}</h3>
+              <p className="text-zinc-900 text-4xl leading-relaxed">{topic.content}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

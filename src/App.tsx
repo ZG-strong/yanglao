@@ -14,6 +14,9 @@ import Forum from './components/Forum';
 import RecipesPage from './components/RecipesPage';
 import HealthForum from './components/HealthForum';
 import HealthMonitoring from './components/HealthMonitoring';
+import VolunteerService from './components/VolunteerService';
+import FamilyPortal from './components/FamilyPortal';
+import AIAssistant from './components/AIAssistant';
 
 export default function App() {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
@@ -23,7 +26,7 @@ export default function App() {
   const [lastCheckIn, setLastCheckIn] = useState<string | null>(() => {
     return localStorage.getItem('lastCheckIn');
   });
-  const [view, setView] = useState<'home' | 'forum' | 'recipe' | 'recipes-list' | 'health-forum' | 'health-monitoring'>('home');
+  const [view, setView] = useState<'home' | 'forum' | 'recipe' | 'recipes-list' | 'health-forum' | 'health-monitoring' | 'volunteer-service' | 'family-portal'>('home');
   const [selectedRecipe, setSelectedRecipe] = useState<Recipe | null>(null);
   const [initialCategory, setInitialCategory] = useState<string | undefined>(undefined);
 
@@ -86,6 +89,22 @@ export default function App() {
     );
   }
 
+  if (view === 'volunteer-service') {
+    return (
+      <div className="min-h-screen p-6" style={{ backgroundImage: "url('/background-sub.png')", backgroundSize: 'cover', backgroundAttachment: 'fixed' }}>
+        <div className="max-w-7xl mx-auto">
+          <VolunteerService onBack={() => setView('home')} />
+        </div>
+      </div>
+    );
+  }
+
+  if (view === 'family-portal') {
+    return (
+      <FamilyPortal onBack={() => setView('home')} />
+    );
+  }
+
   if (view === 'recipe' && selectedRecipe) {
     return (
       <div className="min-h-screen p-6" style={{ backgroundImage: "url('/background-sub.png')", backgroundSize: 'cover', backgroundAttachment: 'fixed' }}>
@@ -106,102 +125,82 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen p-4 md:p-6" style={{ backgroundImage: "url('/background.png')", backgroundSize: 'cover', backgroundAttachment: 'fixed' }}>
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div className="min-h-screen p-10 bg-gradient-to-br from-sky-100 via-amber-50 to-rose-100">
+      <div className="max-w-7xl mx-auto flex flex-col gap-12">
         {/* Header */}
-        <header className="md:col-span-3 p-8 glass-card rounded-2xl">
-          <h1 className="text-4xl font-bold text-zinc-900">颐养之家</h1>
+        <header className="p-16 bg-white/80 backdrop-blur-lg rounded-[3rem] shadow-2xl flex justify-between items-center">
+          <h1 className="text-8xl font-extrabold text-zinc-950">颐养之家 🏠</h1>
+          <div className="text-4xl font-extrabold text-zinc-900 bg-zinc-200 px-12 py-8 rounded-[2rem]">
+            {new Date().toLocaleDateString()}
+          </div>
         </header>
 
-        {/* Left: Health Recipe Recommendation */}
-        <section className="p-6 md:p-8 glass-card rounded-2xl flex flex-col gap-6">
-          <h2 className="text-2xl md:text-3xl font-bold text-zinc-900">健康食谱推荐</h2>
-          <div className="space-y-4 flex-grow">
-            {recipes.slice(0, 3).map((recipe, index) => (
-              <div 
-                key={index} 
-                className="p-4 bg-white/50 border border-white/50 rounded-xl cursor-pointer hover:bg-white/80 transition"
-                onClick={() => {
-                  setSelectedRecipe(recipe);
-                  setView('recipe');
-                }}
-              >
-                <h3 className="font-bold text-zinc-900">{recipe.recipeName}</h3>
-                <p className="text-sm text-zinc-600 truncate">食材: {recipe.ingredients?.join(', ') || '无'}</p>
-              </div>
-            ))}
-          </div>
-          <div className="flex flex-col sm:flex-row gap-2">
-            <button 
-              onClick={() => setView('recipes-list')}
-              className="flex-1 h-14 md:h-16 bg-zinc-900 text-white rounded-xl text-lg md:text-xl font-bold hover:bg-zinc-800 transition"
-            >
-              进入
-            </button>
-            <button 
-              onClick={() => {
-                setInitialCategory('健康');
-                setView('recipes-list');
-              }}
-              className="flex-1 h-14 md:h-16 bg-zinc-100 text-zinc-900 rounded-xl text-base md:text-lg font-bold hover:bg-zinc-200 transition"
-            >
-              查看更多
-            </button>
-          </div>
-        </section>
-
-
-        {/* Right: Forums and Health Check-in */}
-        <div className="md:col-span-2 flex flex-col gap-6">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            <section className="p-6 md:p-8 glass-card rounded-2xl flex flex-col justify-between gap-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-zinc-900">学习论坛</h2>
-              <button 
-                onClick={() => setView('forum')}
-                className="h-12 md:h-16 w-full bg-zinc-900 text-white rounded-xl text-lg md:text-xl font-bold hover:bg-zinc-800 transition"
-              >
-                进入
-              </button>
-            </section>
-
-            <section className="p-6 md:p-8 glass-card rounded-2xl flex flex-col justify-between gap-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-zinc-900">健康论坛</h2>
-              <button 
-                onClick={() => setView('health-forum')}
-                className="h-12 md:h-16 w-full bg-zinc-900 text-white rounded-xl text-lg md:text-xl font-bold hover:bg-zinc-800 transition"
-              >
-                进入
-              </button>
-            </section>
-
-            <section className="p-6 md:p-8 glass-card rounded-2xl flex flex-col justify-between gap-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-zinc-900">健康监测</h2>
-              <button 
-                onClick={() => setView('health-monitoring')}
-                className="h-12 md:h-16 w-full bg-zinc-900 text-white rounded-xl text-lg md:text-xl font-bold hover:bg-zinc-800 transition"
-              >
-                进入
-              </button>
-            </section>
-          </div>
-
-          <section className="p-6 md:p-8 glass-card rounded-2xl flex flex-col gap-4">
-            <h2 className="text-2xl md:text-3xl font-bold text-zinc-900">老年健康打卡</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-3 bg-white/50 border border-white/50 rounded-lg text-zinc-700">北京时间: {new Date().toLocaleDateString()}</div>
-              <div className="p-3 bg-white/50 border border-white/50 rounded-lg text-zinc-700">农历: 二月初七</div>
-            </div>
-            <div className="flex justify-between items-center mt-2">
-              <button 
-                onClick={handleCheckIn}
-                className="h-20 w-20 md:h-24 md:w-24 rounded-full bg-emerald-600 text-white font-bold text-lg md:text-xl hover:bg-emerald-700 transition"
-              >
-                打卡
-              </button>
-              <div className="text-lg md:text-xl font-bold text-zinc-900">累计: {checkInCount}天</div>
-            </div>
-            {lastCheckIn && <p className="text-sm text-emerald-700">上次打卡: {lastCheckIn}</p>}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          {/* Main: AI Assistant (Large) */}
+          <section className="md:col-span-2 bg-white/80 backdrop-blur-lg rounded-[3rem] shadow-2xl overflow-hidden">
+            <AIAssistant isEmbedded={true} />
           </section>
+
+          {/* Sidebar: Recipes + Check-in */}
+          <div className="flex flex-col gap-10">
+            <section className="p-10 bg-white/80 backdrop-blur-lg rounded-[3rem] shadow-2xl flex flex-col gap-8">
+              <h2 className="text-4xl font-extrabold text-zinc-950">健康食谱 🥗</h2>
+              <div className="space-y-4">
+                {recipes.slice(0, 2).map((recipe, index) => (
+                  <div 
+                    key={index} 
+                    className="p-6 bg-sky-100 rounded-[2rem] cursor-pointer hover:bg-sky-200 transition"
+                    onClick={() => {
+                      setSelectedRecipe(recipe);
+                      setView('recipe');
+                    }}
+                  >
+                    <h3 className="font-extrabold text-2xl text-sky-950">{recipe.recipeName}</h3>
+                  </div>
+                ))}
+              </div>
+              <button 
+                onClick={() => setView('recipes-list')}
+                className="w-full px-8 py-6 bg-zinc-900 text-white rounded-[2rem] text-2xl font-extrabold hover:bg-zinc-800 transition"
+              >
+                查看更多
+              </button>
+            </section>
+
+            <section className="p-10 bg-white/80 backdrop-blur-lg rounded-[3rem] shadow-2xl flex flex-col gap-6">
+              <h2 className="text-4xl font-extrabold text-zinc-950">老年健康打卡 📅</h2>
+              <div className="flex justify-between items-center">
+                <button 
+                  onClick={handleCheckIn}
+                  className="h-24 w-24 rounded-full bg-emerald-600 text-white font-extrabold text-2xl hover:bg-emerald-700 transition"
+                >
+                  打卡
+                </button>
+                <div className="text-4xl font-extrabold text-zinc-950">累计: {checkInCount}天</div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        {/* Bottom: Forums and Services */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+          {[
+            { name: '学习论坛', view: 'forum' },
+            { name: '健康论坛', view: 'health-forum' },
+            { name: '健康监测', view: 'health-monitoring' },
+            { name: '志愿者服务', view: 'volunteer-service' },
+            { name: '家属端', view: 'family-portal' },
+          ].map(item => (
+            <section key={item.name} className="p-10 bg-white/80 backdrop-blur-lg rounded-[3rem] shadow-2xl flex flex-col justify-between gap-6">
+              <h2 className="text-3xl font-extrabold text-zinc-950">{item.name}</h2>
+              <button 
+                onClick={() => setView(item.view as any)}
+                className="px-8 py-6 w-full bg-zinc-900 text-white rounded-[2rem] text-2xl font-extrabold hover:bg-zinc-800 transition"
+              >
+                进入
+              </button>
+            </section>
+          ))}
         </div>
       </div>
     </div>
